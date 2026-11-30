@@ -11,3 +11,7 @@
 | 30/11 | Split 70/10/20 por farmacia; retirar de train 69 casi-duplicados de val/test | Evitar fuga y medir generalización a negocios nuevos |
 | 30/11 | Taxonomía en dos capas, inducida con extracción abierta (300 reseñas de train) | La v0.1 de 7 aspectos se quedaba corta |
 | 30/11 | ABSA en espera; primero todo el proceso de estrellas | Falta taxonomía v1 y al menos dos anotadores humanos |
+| 30/11 | Métricas de estrellas: QWK principal; IC por bootstrap **por farmacia** | Las reseñas de una farmacia no son independientes; el IC iid sería demasiado optimista (en pruebas sintéticas, 0,033 frente a 0,054) |
+| 30/11 | L0 con probabilidades de los dígitos 1-5 en una sola pasada, sin generación | Determinista, más rápido y sin fallos de formato |
+| 30/11 | LLM candidatos: Qwen3-8B (base segura) y Qwen3.5-9B (opcional, ID y soporte en T4 sin verificar) | Qwen3.5 y Gemma 4 son posteriores a Qwen3; se elige por validación, no por intuición. Gemma 4 E4B queda como tercer candidato posible |
+| 30/11 | E0 evalúa los encoders sobre todo val y por grupo de idioma (es / otros) | Muestra dónde falla cada uno y justifica el encoder compuesto |

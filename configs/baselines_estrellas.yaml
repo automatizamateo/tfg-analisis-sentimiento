@@ -1,0 +1,23 @@
+# E0 (encoders tal cual) y L0 (LLM zero-shot) sobre VALIDACIÓN. El test no se toca hasta la fase 5.
+seed: 42
+split: val
+smoke_n: 100            # prueba rápida antes de gastar cuota de GPU
+repo: automatizamateo/tfg-analisis-sentimiento
+n_boot: 1000
+
+encoders_e0:
+  # tipo "tres_clases": la salida es NEG/NEU/POS -> se mapea a 1/3/5★ (aproximación, la métrica principal aquí es F1 a 3 clases)
+  # tipo "estrellas":   la salida son 1-5★ directamente
+  - {nombre: robertuito, id: pysentimiento/robertuito-sentiment-analysis,  tipo: tres_clases, preprocesar_tweet: true}
+  - {nombre: xlmt,       id: cardiffnlp/twitter-xlm-roberta-base-sentiment, tipo: tres_clases}
+  - {nombre: nlptown,    id: nlptown/bert-base-multilingual-uncased-sentiment, tipo: estrellas}
+
+llm_l0:
+  - {nombre: qwen3-8b,   id: Qwen/Qwen3-8B}
+  # Candidato más reciente. VERIFICAR que el ID existe y carga en 4 bits en una T4; si falla se omite sin parar el notebook.
+  - {nombre: qwen3.5-9b, id: Qwen/Qwen3.5-9B, opcional: true}
+
+batch_size_enc: 64
+batch_size_llm: 16
+max_chars: 1500
+max_tokens_enc: 256
