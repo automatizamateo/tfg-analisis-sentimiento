@@ -1,0 +1,26 @@
+# Datos: NUNCA al repo (reseñas de terceros, RGPD y condiciones de Google)
+data/*
+!data/.gitkeep
+!data/README.md
+*.parquet
+*.jsonl
+*.json.zip
+results/**/*CLAVE*
+results/extraccion_abierta/
+
+# Modelos y artefactos pesados
+models/
+checkpoints/
+*.bin
+*.safetensors
+*.faiss
+*.index
+wandb/
+
+# Entorno
+.env
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
