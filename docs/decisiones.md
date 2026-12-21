@@ -15,3 +15,6 @@
 | 30/11 | L0 con probabilidades de los dígitos 1-5 en una sola pasada, sin generación | Determinista, más rápido y sin fallos de formato |
 | 30/11 | LLM candidatos: Qwen3-8B (base segura) y Qwen3.5-9B (opcional, ID y soporte en T4 sin verificar) | Qwen3.5 y Gemma 4 son posteriores a Qwen3; se elige por validación, no por intuición. Gemma 4 E4B queda como tercer candidato posible |
 | 30/11 | E0 evalúa los encoders sobre todo val y por grupo de idioma (es / otros) | Muestra dónde falla cada uno y justifica el encoder compuesto |
+| 21/12 | E0 en prueba rápida (100 reseñas) no basta para justificar el encoder compuesto | Solo 21 reseñas en otros idiomas, IC solapados. Indicio: robertuito 0,89 en es y 0,46 en otros. Detalle en `reports/e0_smoke_100.md` |
+| 21/12 | El encoder compuesto se justifica en E1 (compuesto ajustado frente a XLM-R único ajustado, bootstrap pareado); E0 en val completa da el primer indicio | E0 compara modelos sin ajustar y con salidas distintas (3 frente a 5 clases) |
+| 21/12 | L0 a prueba de fallos: lotes de más largas a más cortas, solo logits de la última posición, lote a la mitad si falta memoria, ningún LLM detiene el notebook, salidas guardadas tras cada modelo | No perder la ejecución completa por un LLM que falle |
