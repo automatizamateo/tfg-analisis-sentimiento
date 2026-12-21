@@ -16,6 +16,8 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
 
+from src.gpu import limite_tokens
+
 N_CLASES = 5
 
 
@@ -97,7 +99,7 @@ def entrenar(model_id, textos, estrellas, cfg, seed, device="cuda", eval_textos=
     fijar_semilla(seed)
     tok, mod = cargar(model_id, device)
     y = [int(e) - 1 for e in estrellas]
-    dl = _cargador(tok, textos, y, cfg["batch"], cfg["max_tokens"], True, seed)
+    dl = _cargador(tok, textos, y, cfg["batch"], limite_tokens(mod, cfg["max_tokens"]), True, seed)
     opt = torch.optim.AdamW(mod.parameters(), lr=cfg["lr"], weight_decay=cfg.get("weight_decay", 0.01))
     total = len(dl) * cfg["epocas"]
     sch = get_linear_schedule_with_warmup(opt, math.ceil(cfg.get("warmup", 0.1) * total), total)
@@ -140,7 +142,7 @@ def predecir(tok, mod, textos, cfg, device="cuda", embeddings=False):
     mod.eval()
     usar_fp16 = str(device).startswith("cuda")
     probs, embs = [], []
-    for b in _cargador(tok, textos, None, cfg.get("batch_pred", 64), cfg["max_tokens"], False, 0):
+    for b in _cargador(tok, textos, None, cfg.get("batch_pred", 64), limite_tokens(mod, cfg["max_tokens"]), False, 0):
         b = {k: v.to(device) for k, v in b.items()}
         with torch.autocast(device_type="cuda" if usar_fp16 else "cpu", dtype=torch.float16, enabled=usar_fp16):
             out = mod(**b, output_hidden_states=embeddings)
