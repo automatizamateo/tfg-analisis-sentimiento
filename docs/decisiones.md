@@ -25,3 +25,4 @@
 | 21/12 | E2 = mismo notebook con `perdida: ce_pesos` (1/√frecuencia) o `focal` | Un solo código para E1 y E2: la única diferencia es la pérdida |
 | 21/12 | Se guardan pesos (fp16) y embeddings de train y val de la semilla 42 | E3 (kNN) los reutiliza sin reentrenar |
 | 21/12 | Los notebooks leen del parquet solo las columnas necesarias | No cargar nunca `texto_original` (nombres sin pseudonimizar) |
+| 21/12 | El notebook 02 se reanuda: guarda tras cada modelo un `estado_*.json` con lo hecho; al relanzar (misma sesión o con la salida de la versión fallida como input) se salta lo terminado | Un corte a mitad no obliga a repetir horas de GPU. Solo reanuda si la configuración coincide, para no mezclar E1 con E2 ni prueba rápida con completo |
