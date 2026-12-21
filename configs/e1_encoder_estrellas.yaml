@@ -23,7 +23,7 @@ modelos:
   nlptown:    {id: nlptown/bert-base-multilingual-uncased-sentiment, datos: todos}
 
 entrenamiento:
-  epocas: 4             # fijas: no se elige la época con val (la curva por época se guarda solo como diagnóstico)
+  epocas: 3             # fijas (rango recomendado 2-4; 3 por cuota de GPU). No se elige la época con val: la curva por época es solo diagnóstico
   lr: 2.0e-5
   batch: 32
   batch_pred: 128
