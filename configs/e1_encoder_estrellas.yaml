@@ -1,0 +1,37 @@
+# E1: fine-tuning de encoders para estrellas (5 clases), evaluado en VALIDACIÓN. El test no se toca hasta la fase 5.
+# Diseño: el modelo de español se entrena solo con reseñas en español; cada multilingüe, con TODO train.
+# El multilingüe hace dos papeles: cubre los otros idiomas en el compuesto y es el control "modelo único".
+# Así compuesto y control solo difieren en las reseñas en español, y la comparación aísla lo que aporta RoBERTuito.
+seed: 42
+split: val
+semillas: [42, 43, 44]
+n_boot: 1000
+repo: automatizamateo/tfg-analisis-sentimiento
+
+smoke:                  # prueba rápida antes de gastar cuota de GPU
+  n_train: 800
+  epocas: 1
+  semillas: [42]
+
+modelo_es: robertuito
+multilingues: [xlmt, nlptown]   # se entrenan los dos; el que cubra los otros idiomas se elige con E1, no con E0
+
+modelos:
+  # Se parte de los checkpoints de sentimiento (ya adaptados a la tarea); la cabeza se reinicia a 5 clases.
+  robertuito: {id: pysentimiento/robertuito-sentiment-analysis, preprocesar_tweet: true, datos: es}
+  xlmt:       {id: cardiffnlp/twitter-xlm-roberta-base-sentiment, datos: todos}
+  nlptown:    {id: nlptown/bert-base-multilingual-uncased-sentiment, datos: todos}
+
+entrenamiento:
+  epocas: 4             # fijas: no se elige la época con val (la curva por época se guarda solo como diagnóstico)
+  lr: 2.0e-5
+  batch: 32
+  batch_pred: 128
+  max_tokens: 128       # RoBERTuito admite 128; cubre ~95 % de las reseñas (mediana de 16 palabras)
+  warmup: 0.1
+  weight_decay: 0.01
+  perdida: ce           # E2 cambia esto: ce_pesos | focal
+  modo_pesos: raiz      # pesos 1/sqrt(frecuencia), normalizados
+  gamma_focal: 2.0
+
+guardar_modelo_semilla: 42      # pesos y embeddings (train + val) de esta semilla para E3 (kNN)

@@ -18,3 +18,10 @@
 | 21/12 | E0 en prueba rápida (100 reseñas) no basta para justificar el encoder compuesto | Solo 21 reseñas en otros idiomas, IC solapados. Indicio: robertuito 0,89 en es y 0,46 en otros. Detalle en `reports/e0_smoke_100.md` |
 | 21/12 | El encoder compuesto se justifica en E1 (compuesto ajustado frente a XLM-R único ajustado, bootstrap pareado); E0 en val completa da el primer indicio | E0 compara modelos sin ajustar y con salidas distintas (3 frente a 5 clases) |
 | 21/12 | L0 a prueba de fallos: lotes de más largas a más cortas, solo logits de la última posición, lote a la mitad si falta memoria, ningún LLM detiene el notebook, salidas guardadas tras cada modelo | No perder la ejecución completa por un LLM que falle |
+| 21/12 | E1: RoBERTuito se entrena solo con train en español; cada multilingüe, con todo train, y hace de control de modelo único | Compuesto y control solo difieren en las reseñas en español: el bootstrap pareado aísla lo que aporta RoBERTuito y ahorra un entrenamiento por semilla |
+| 21/12 | E1 entrena xlmt (XLM-R) y nlptown (mBERT) como multilingües | El que cubre los otros idiomas se elige con modelos ajustados, no con E0 (salidas distintas, sin ajustar) |
+| 21/12 | E1 parte de los checkpoints de sentimiento con cabeza nueva de 5 clases (nlptown conserva la suya, ya de 1-5★) | Ya están adaptados a la tarea; con 108 reseñas de 2★ en train conviene partir de lo más cercano |
+| 21/12 | E1 con 4 épocas fijas, sin elegir época en val; 3 semillas; se informa media ± desviación | Elegir época con val y medir en val sobreestima; la curva por época se guarda solo como diagnóstico |
+| 21/12 | E2 = mismo notebook con `perdida: ce_pesos` (1/√frecuencia) o `focal` | Un solo código para E1 y E2: la única diferencia es la pérdida |
+| 21/12 | Se guardan pesos (fp16) y embeddings de train y val de la semilla 42 | E3 (kNN) los reutiliza sin reentrenar |
+| 21/12 | Los notebooks leen del parquet solo las columnas necesarias | No cargar nunca `texto_original` (nombres sin pseudonimizar) |
