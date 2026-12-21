@@ -1,0 +1,20 @@
+# L1: prompt trabajado para Qwen3.5-9B (elegido en L0), evaluado en VALIDACIÓN. El test no se toca hasta la fase 5.
+# Variantes fijadas ANTES de ver resultados: 3 prompts × 2 formas de decodificar. La mejor se elige en val y se
+# informa como tal (selección en val); la comparación limpia entre competidores será en test.
+seed: 42
+split: val
+smoke_n: 60              # incluye las 10 reseñas más largas
+n_boot: 1000
+repo: automatizamateo/tfg-analisis-sentimiento
+
+modelo: {nombre: qwen3.5-9b, id: Qwen/Qwen3.5-9B}
+batch: 16
+max_chars: 1500
+sistema: "Eres un analista de reseñas de Google de negocios locales."
+
+prompts:                 # archivos en prompts/; {texto} se sustituye por la reseña
+  - estrellas_p0_l0              # el de L0 tal cual: comprueba que L0 se reproduce
+  - estrellas_p1_rubrica         # escala descrita estrella a estrella
+  - estrellas_p2_rubrica_reglas  # escala + reglas para casos difíciles (quejas educadas, reseñas breves, ironía)
+decodificaciones: [argmax, esperado]
+referencia_l0: results/preds/L0_qwen3.5-9b_val.csv

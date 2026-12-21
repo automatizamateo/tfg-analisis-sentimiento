@@ -1,0 +1,19 @@
+Reseña de un cliente de un negocio local (puede estar en cualquier idioma):
+"""{texto}"""
+
+¿Cuántas estrellas (de 1 a 5) puso el cliente al negocio? Guíate por esta escala:
+1 = muy negativa: queja grave o mala experiencia; desaconseja el negocio o dice que no volverá.
+2 = negativa: predominan las quejas, aunque reconozca algo positivo.
+3 = mixta o neutra: lo bueno y lo malo se equilibran, o la opinión es tibia.
+4 = positiva con reservas: satisfecho en general, pero con algún pero o sin entusiasmo.
+5 = muy positiva: satisfecho sin reservas; elogia o recomienda el negocio.
+
+Al decidir:
+- Juzga la experiencia global del cliente, no palabras sueltas. Un tono educado no suaviza una queja grave.
+- Si elogia al personal pero se queja del servicio principal (precio, espera, falta de producto, trato recibido),
+  pesa más la queja.
+- En reseñas muy breves ("bien", "correcto", "buena atención"), decide por la intensidad de las palabras: un
+  elogio sin matices suele ser 5; una valoración correcta pero fría, 4 o 3.
+- Las reseñas irónicas o sarcásticas se puntúan por lo que el cliente quiere decir, no por lo que dice literalmente.
+
+Responde SOLO con un dígito del 1 al 5.

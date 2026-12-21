@@ -1,0 +1,4 @@
+Reseña de un cliente (puede estar en cualquier idioma):
+"""{texto}"""
+
+Estima cuántas estrellas (de 1 a 5) puso el cliente al negocio. Responde SOLO con un dígito del 1 al 5.
