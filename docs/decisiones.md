@@ -44,3 +44,5 @@
 | 22/12 | Desde E2 se guardan embeddings de todas las semillas y pesos solo de la 42 | E3 (kNN) necesita embeddings de todas; para test se reentrenará la configuración elegida. Evita ~6 GB de pesos |
 | 22/12 | Se informa siempre acierto por clase y MAE macro, no solo QWK | El encoder ajustado gana en QWK sin predecir nunca 2★. Ver `docs/notas_memoria/fortalezas_encoder_llm.md` |
 | 22/12 | Idea para la fase final: cascada encoder → LLM solo en reseñas dudosas | Fallan en sitios distintos; podría acercar el coste al del encoder y la calidad en intermedias a la del LLM. Umbral fijado en val, medido una vez en test |
+| 22/12 | **L1: pasa a L2 el prompt p1 (rúbrica) con valor esperado** | p1 y p2 empatan con valor esperado (QWK 0,000 [−0,005, 0,005]; MAE macro −0,011 [−0,074, 0,061]); p2 tarda un 58 % más. Desempate por coste, criterio fijado antes de ver resultados. Ver `reports/l1_val.md` |
+| 22/12 | **Valor esperado adoptado en los dos competidores** | Mejora la MAE macro del LLM en todas las variantes (−0,07 a −0,16) y también la del encoder; se cumple la condición de aplicarlo a ambos |

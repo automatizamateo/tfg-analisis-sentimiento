@@ -1,14 +1,14 @@
 # Estado del proyecto
 
-*Actualizado: 22/12/2026 (tarde). Documento vivo: se actualiza al cerrar cada fase. Las decisiones con su motivo están en
+*Actualizado: 22/12/2026 (noche). Documento vivo: se actualiza al cerrar cada fase. Las decisiones con su motivo están en
 `decisiones.md`; los informes de cada fase, en `reports/`.*
 
 ## Dónde estamos
 
-**Vía A (estrellas):** líneas base hechas (E0, L0), primer paso del encoder hecho (E1). L1 preparado, sin ejecutar.
+**Vía A (estrellas):** líneas base hechas (E0, L0), E1 y L1 hechos. Siguiente: E2 (encoder) y L2 (RAG).
 **Vía B (ABSA):** en espera de la taxonomía v1 y de un segundo anotador.
 
-## Competidores (tras E1)
+## Competidores (tras E1 y L1)
 
 | | Competidor encoder | Competidor LLM |
 |---|---|---|
@@ -24,7 +24,7 @@
 | E0 | Encoders sin ajustar | ✅ 21/12 | `reports/e0_l0_val.md` |
 | L0 | LLM zero-shot | ✅ 21/12 | `reports/e0_l0_val.md` |
 | E1 | Encoders ajustados (fine-tuning con entropía cruzada) | ✅ 22/12 | `reports/e1_val.md` |
-| L1 | Prompt trabajado (3 prompts × 2 decodificaciones) | ⏳ preparado (notebook 03), sin ejecutar | — |
+| L1 | Prompt trabajado (3 prompts × 2 decodificaciones) | ✅ 22/12: pasa p1 (rúbrica) + valor esperado | `reports/l1_val.md` |
 | E2 | Pérdida ponderada / focal para las clases raras (solo xlmt, 4 semillas) | ⏳ preparado (notebook 02, `CONFIG = "e2_encoder_estrellas"`), sin ejecutar | — |
 | E3 | kNN sobre embeddings combinado con la predicción | ⬜ (embeddings de la semilla 42 guardados) | — |
 | L2 | RAG: ejemplos parecidos de train en el prompt | ⬜ | — |
@@ -37,16 +37,19 @@
 | Sistema | QWK | MAE macro | 2★ acertadas | ms/reseña |
 |---|---|---|---|---|
 | xlmt ajustado (E1, media de 3 semillas) | **0,934 ± 0,015** | 0,759 | 0 % | 1,7 |
-| Qwen3.5-9B zero-shot (L0) | 0,918 | **0,698** | **31 %** | 183 |
+| Qwen3.5-9B zero-shot (L0) | 0,918 | 0,698 | 31 % | 183 |
+| **Qwen3.5-9B con rúbrica + valor esperado (L1)** | **0,946** | **0,554** | **44 %** | 311 |
 
-Empate técnico en QWK; el encoder es ~105 veces más rápido pero no predice nunca 2★. Las clases intermedias (2★, 3★,
-4★) son el problema principal de los dos.
+Tras L1, empate estadístico en QWK (también aplicando valor esperado al encoder: 0,932-0,948); el LLM es claramente
+mejor en clases intermedias (MAE macro) y el encoder ~180 veces más rápido. Desde L1 el valor esperado se usa en los
+dos competidores. Lo que queda por resolver en los dos: 4★ que acaban en 5★ y, en el LLM, 1★ rebajadas a 2★.
 
 ## Siguientes pasos
 
-1. Ejecutar L1 (notebook 03) en Kaggle.
-2. Ejecutar E2 (notebook 02 con `CONFIG = "e2_encoder_estrellas"`): xlmt × {ce, ce_pesos, focal} × 4 semillas.
-3. E3 (kNN) en local con los embeddings de E2 (o de `models/e1/` para una primera prueba).
+1. Ejecutar E2 (notebook 02 con `CONFIG = "e2_encoder_estrellas"`): xlmt × {ce, ce_pesos, focal} × 4 semillas.
+2. E3 (kNN) en local con los embeddings de E2 (o de `models/e1/` para una primera prueba).
+
+3. Preparar L2 (RAG) sobre p1 + valor esperado.
 
 Qué busca cada paso según las fortalezas y debilidades de cada competidor: `docs/notas_memoria/fortalezas_encoder_llm.md`.
 
@@ -54,3 +57,5 @@ Qué busca cada paso según las fortalezas y debilidades de cada competidor: `do
 
 - 21/12: la primera ejecución completa del 01 falló porque RoBERTuito solo admite 128 tokens y la configuración pedía
   256. Corregido (cada modelo trunca a su máximo; la prueba rápida incluye las reseñas más largas) y repetido.
+- 22/12: el primer lanzamiento del 03 falló a los 36 s porque el notebook nuevo no tenía el dataset añadido como
+  input. Añadido y relanzado sin cambios de código.
