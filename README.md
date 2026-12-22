@@ -1,9 +1,9 @@
 # TFG: análisis de sentimiento de reseñas de negocios locales
 
-Comparación 1 contra 1 entre un **encoder compuesto** (RoBERTuito para español + XLM-RoBERTa para el resto de idiomas)
-y un **LLM local** (Qwen3-8B, 4 bits) sobre ~9.400 reseñas de Google de 305 farmacias de Canarias, en dos tareas:
+Comparación 1 contra 1 entre un **encoder** (XLM-RoBERTa ajustado; el plan inicial era un compuesto RoBERTuito + XLM-R,
+descartado en E1) y un **LLM local** (Qwen3.5-9B, 4 bits; elegido frente a Qwen3-8B en L0) sobre ~9.400 reseñas de Google de 305 farmacias de Canarias, en dos tareas:
 
-1. **Estrellas** (1-5) a partir del texto. *En curso.*
+1. **Estrellas** (1-5) a partir del texto. *En curso: ver `docs/estado_proyecto.md`.*
 2. **ABSA**: aspectos, sentimiento y señales de negocio. *En espera de la taxonomía v1 y de los anotadores.*
 
 Cada competidor se mejora por pasos (tal cual, prompt, RAG, fine-tuning, datos sintéticos) y se decide con métrica + coste + mantenimiento.
