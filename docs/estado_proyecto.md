@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-*Actualizado: 22/12/2026. Documento vivo: se actualiza al cerrar cada fase. Las decisiones con su motivo están en
+*Actualizado: 22/12/2026 (tarde). Documento vivo: se actualiza al cerrar cada fase. Las decisiones con su motivo están en
 `decisiones.md`; los informes de cada fase, en `reports/`.*
 
 ## Dónde estamos
@@ -25,7 +25,7 @@
 | L0 | LLM zero-shot | ✅ 21/12 | `reports/e0_l0_val.md` |
 | E1 | Encoders ajustados (fine-tuning con entropía cruzada) | ✅ 22/12 | `reports/e1_val.md` |
 | L1 | Prompt trabajado (3 prompts × 2 decodificaciones) | ⏳ preparado (notebook 03), sin ejecutar | — |
-| E2 | Pérdida ponderada / focal para las clases raras | ⬜ siguiente en el encoder | — |
+| E2 | Pérdida ponderada / focal para las clases raras (solo xlmt, 4 semillas) | ⏳ preparado (notebook 02, `CONFIG = "e2_encoder_estrellas"`), sin ejecutar | — |
 | E3 | kNN sobre embeddings combinado con la predicción | ⬜ (embeddings de la semilla 42 guardados) | — |
 | L2 | RAG: ejemplos parecidos de train en el prompt | ⬜ | — |
 | L3-L4 | QLoRA (+ RAG) | ⬜ | — |
@@ -45,8 +45,10 @@ Empate técnico en QWK; el encoder es ~105 veces más rápido pero no predice nu
 ## Siguientes pasos
 
 1. Ejecutar L1 (notebook 03) en Kaggle.
-2. Preparar E2: solo xlmt, 3 semillas, pérdida ponderada y focal, guardando embeddings de todas las semillas.
-3. E3 (kNN) se puede hacer **en local** con los embeddings de `models/e1/` (no necesita GPU).
+2. Ejecutar E2 (notebook 02 con `CONFIG = "e2_encoder_estrellas"`): xlmt × {ce, ce_pesos, focal} × 4 semillas.
+3. E3 (kNN) en local con los embeddings de E2 (o de `models/e1/` para una primera prueba).
+
+Qué busca cada paso según las fortalezas y debilidades de cada competidor: `docs/notas_memoria/fortalezas_encoder_llm.md`.
 
 ## Incidencias
 

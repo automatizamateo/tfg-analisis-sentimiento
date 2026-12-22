@@ -39,3 +39,8 @@
 | 22/12 | E2 mantiene 3 épocas aunque la curva de E1 sigue subiendo en la 3.ª | Para que E1 → E2 solo cambie la pérdida. Se cita como limitación (Mosbach et al., 2021) |
 | 22/12 | La decodificación por valor esperado, si se adopta, se aplica a los dos competidores | Mejora a los dos (LLM L0: 0,918 → 0,927; xlmt E1: +0,003 a +0,016). Aplicarla solo a uno sesgaría la comparación |
 | 22/12 | E3 se compara con E1 de la semilla 42 (la única con embeddings guardados) | Es la peor semilla de xlmt (0,916); comparar con la media de E1 sería injusto para E3. En E2 se guardarán embeddings de todas las semillas |
+| 22/12 | **4 semillas (42-45) en los entrenamientos a partir de E2** | En E1 la desviación entre semillas de xlmt (0,015) es del tamaño de las mejoras que se quieren medir. Una semilla más cuesta ~3 min por configuración. La inferencia del LLM (L1, L2) es determinista y no usa semillas |
+| 22/12 | E2 = xlmt × {ce, ce_pesos, focal} × 4 semillas en una sola ejecución; la ce se repite como referencia | Cada pérdida se compara con la ce de su misma semilla y mismo código. Comprueba además que E1 se reproduce y da a E1 su 4.ª semilla |
+| 22/12 | Desde E2 se guardan embeddings de todas las semillas y pesos solo de la 42 | E3 (kNN) necesita embeddings de todas; para test se reentrenará la configuración elegida. Evita ~6 GB de pesos |
+| 22/12 | Se informa siempre acierto por clase y MAE macro, no solo QWK | El encoder ajustado gana en QWK sin predecir nunca 2★. Ver `docs/notas_memoria/fortalezas_encoder_llm.md` |
+| 22/12 | Idea para la fase final: cascada encoder → LLM solo en reseñas dudosas | Fallan en sitios distintos; podría acercar el coste al del encoder y la calidad en intermedias a la del LLM. Umbral fijado en val, medido una vez en test |

@@ -2,6 +2,7 @@
 # Diseño: el modelo de español se entrena solo con reseñas en español; cada multilingüe, con TODO train.
 # El multilingüe hace dos papeles: cubre los otros idiomas en el compuesto y es el control "modelo único".
 # Así compuesto y control solo difieren en las reseñas en español, y la comparación aísla lo que aporta RoBERTuito.
+experimento: e1
 seed: 42
 split: val
 semillas: [42, 43, 44]

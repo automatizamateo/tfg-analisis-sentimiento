@@ -1,0 +1,36 @@
+# E2: pérdidas para las clases raras sobre xlmt (el competidor encoder tras E1), evaluado en VALIDACIÓN.
+# Motivo: en E1, xlmt con entropía cruzada nunca predice 2★ y acierta el 10 % de 4★ (reports/e1_val.md).
+# La entropía cruzada (ce) se repite en la misma ejecución: referencia con las mismas 4 semillas y comprobación de que E1
+# se reproduce. Cada pérdida se compara con la ce de su misma semilla (bootstrap pareado por farmacia).
+experimento: e2
+seed: 42
+split: val
+semillas: [42, 43, 44, 45]      # una más que en E1: la desviación entre semillas (0,015) era del tamaño de las mejoras a medir
+n_boot: 1000
+repo: automatizamateo/tfg-analisis-sentimiento
+
+smoke:
+  n_train: 800
+  epocas: 1
+  semillas: [42]
+
+modelo_es: null                  # sin compuesto: descartado en E1
+multilingues: [xlmt]
+modelos:
+  xlmt: {id: cardiffnlp/twitter-xlm-roberta-base-sentiment, datos: todos}
+
+perdidas: [ce, ce_pesos, focal]
+entrenamiento:                   # idéntico a E1 salvo la pérdida
+  epocas: 3
+  lr: 2.0e-5
+  batch: 32
+  batch_pred: 128
+  max_tokens: 128
+  warmup: 0.1
+  weight_decay: 0.01
+  perdida: ce                    # se sustituye por cada una de `perdidas`
+  modo_pesos: raiz               # ce_pesos y focal: pesos 1/sqrt(frecuencia), normalizados
+  gamma_focal: 2.0
+
+guardar_embeddings_semillas: [42, 43, 44, 45]   # E3 (kNN) sobre todas las semillas
+guardar_pesos_semillas: [42]                     # pesos solo de una: para test se reentrena la configuración elegida
