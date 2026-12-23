@@ -1,0 +1,26 @@
+# L2: RAG para Qwen3.5-9B, evaluado en VALIDACIÓN. El test no se toca hasta la fase 5.
+# Parte de lo elegido en L1 (prompt p1 con la rúbrica, valor esperado) y añade ejemplos de train parecidos a cada
+# reseña, con sus estrellas reales. Variantes fijadas ANTES de ver resultados.
+seed: 42
+split: val
+smoke_n: 60              # incluye las 10 reseñas más largas
+n_boot: 1000
+repo: automatizamateo/tfg-analisis-sentimiento
+
+modelo: {nombre: qwen3.5-9b, id: Qwen/Qwen3.5-9B}
+batch: 8                 # prompts ~4 veces más largos que en L1
+max_chars: 1500          # de la reseña a puntuar
+sistema: "Eres un analista de reseñas de Google de negocios locales."
+plantilla: estrellas_l2_rag      # prompts/estrellas_l2_rag.txt = rúbrica de p1 + {ejemplos}
+
+recuperacion:
+  embedder: intfloat/multilingual-e5-base   # neutral: no es ninguno de los dos competidores
+  max_tokens: 256
+  candidatos: 1000       # vecinos que se miran para poder elegir 2 de cada estrella (2★ es el 1,6 % de train)
+  max_chars_ejemplo: 400
+
+variantes:               # nombre: cómo se eligen los ejemplos
+  r1_similares:   {modo: similares, n: 8}               # los 8 más parecidos (distribución natural)
+  r2_equilibrados: {modo: equilibrados, por_clase: 2}   # los 2 más parecidos de cada estrella (10 ejemplos)
+decodificaciones: [argmax, esperado]
+referencia_l1: results/preds/L1_qwen3.5-9b_estrellas_p1_rubrica_esperado_val.csv

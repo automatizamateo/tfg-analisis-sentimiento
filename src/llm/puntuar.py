@@ -32,12 +32,18 @@ def ids_digitos(tok) -> list[int]:
     return [i[0] for i in ids]
 
 
-def construir_prompts(tok, textos, sistema: str, plantilla: str, max_chars: int = 1500) -> list[str]:
-    """`plantilla` lleva {texto}; se sustituye con replace (no format) para que las llaves de una reseña no rompan nada."""
+def construir_prompts(tok, textos, sistema: str, plantilla: str, max_chars: int = 1500, ejemplos=None) -> list[str]:
+    """`plantilla` lleva {texto} y, en L2, {ejemplos} (un bloque por reseña, en la lista `ejemplos`). Se sustituyen en
+    una sola pasada con re.sub (no format): ni las llaves de una reseña ni un "{texto}" escrito dentro de un ejemplo
+    se interpretan como marcadores."""
+    import re
+
     prompts = []
-    for t in textos:
+    for i, t in enumerate(textos):
+        valores = {"texto": str(t)[:max_chars], "ejemplos": "" if ejemplos is None else ejemplos[i]}
+        contenido = re.sub(r"\{(texto|ejemplos)\}", lambda m: valores[m.group(1)], plantilla)
         msgs = [{"role": "system", "content": sistema},
-                {"role": "user", "content": plantilla.replace("{texto}", str(t)[:max_chars])}]
+                {"role": "user", "content": contenido}]
         prompts.append(tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False))
     return prompts
 
