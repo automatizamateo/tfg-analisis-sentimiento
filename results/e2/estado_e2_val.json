@@ -1,0 +1,77 @@
+{
+ "huella": {
+  "experimento": "e2",
+  "split": "val",
+  "entrenamiento": {
+   "epocas": 3,
+   "lr": 2e-05,
+   "batch": 32,
+   "batch_pred": 128,
+   "max_tokens": 128,
+   "warmup": 0.1,
+   "weight_decay": 0.01,
+   "perdida": "ce",
+   "modo_pesos": "raiz",
+   "gamma_focal": 2.0
+  },
+  "perdidas": [
+   "ce",
+   "ce_pesos",
+   "focal"
+  ],
+  "n_train": 6609,
+  "modelos": {
+   "xlmt": "cardiffnlp/twitter-xlm-roberta-base-sentiment"
+  }
+ },
+ "hechos": {
+  "xlmt|42": {
+   "archivo": "E1_xlmt_ft_s42_val_e2.csv",
+   "lat": 1.5697641403084734
+  },
+  "xlmt|43": {
+   "archivo": "E1_xlmt_ft_s43_val_e2.csv",
+   "lat": 1.5559786817852672
+  },
+  "xlmt|44": {
+   "archivo": "E1_xlmt_ft_s44_val_e2.csv",
+   "lat": 1.5589874178392855
+  },
+  "xlmt|45": {
+   "archivo": "E1_xlmt_ft_s45_val_e2.csv",
+   "lat": 1.5532278735883431
+  },
+  "xlmt-ce_pesos|42": {
+   "archivo": "E2_xlmt-ce_pesos_ft_s42_val.csv",
+   "lat": 1.5579772426268752
+  },
+  "xlmt-ce_pesos|43": {
+   "archivo": "E2_xlmt-ce_pesos_ft_s43_val.csv",
+   "lat": 1.5517020960289918
+  },
+  "xlmt-ce_pesos|44": {
+   "archivo": "E2_xlmt-ce_pesos_ft_s44_val.csv",
+   "lat": 1.5653107042140333
+  },
+  "xlmt-ce_pesos|45": {
+   "archivo": "E2_xlmt-ce_pesos_ft_s45_val.csv",
+   "lat": 1.5568122600267595
+  },
+  "xlmt-focal|42": {
+   "archivo": "E2_xlmt-focal_ft_s42_val.csv",
+   "lat": 1.5585984991156714
+  },
+  "xlmt-focal|43": {
+   "archivo": "E2_xlmt-focal_ft_s43_val.csv",
+   "lat": 1.5612525210243735
+  },
+  "xlmt-focal|44": {
+   "archivo": "E2_xlmt-focal_ft_s44_val.csv",
+   "lat": 1.5817722275964006
+  },
+  "xlmt-focal|45": {
+   "archivo": "E2_xlmt-focal_ft_s45_val.csv",
+   "lat": 1.5619872860396706
+  }
+ }
+}
