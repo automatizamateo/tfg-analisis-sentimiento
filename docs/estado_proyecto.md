@@ -5,7 +5,7 @@
 
 ## Dónde estamos
 
-**Vía A (estrellas):** líneas base hechas (E0, L0), E0-E3 y L0-L2 hechos. Encoder cerrado salvo sintéticos (E4); LLM = L1 (rúbrica + valor esperado). Siguiente: L3 (QLoRA).
+**Vía A (estrellas):** líneas base hechas (E0, L0), E0-E3 y L0-L2 hechos. Encoder cerrado salvo sintéticos (E4); LLM = L1 (rúbrica + valor esperado). L3 (QLoRA) no se adopta. Siguiente: sintéticos (E4/L5).
 **Vía B (ABSA):** en espera de la taxonomía v1 y de un segundo anotador.
 
 ## Competidores (tras E2 y L1)
@@ -28,8 +28,8 @@
 | E2 | Pérdida ponderada / focal para las clases raras (solo xlmt, 4 semillas) | ✅ 23/12: sigue `ce` + valor esperado; ce_pesos como alternativa en E3 | `reports/e2_val.md` |
 | E3 | kNN sobre embeddings combinado con la predicción | ✅ 23/12 (local): no aporta; encoder final = ce + valor esperado, sin kNN | `reports/e3_val.md` |
 | L2 | RAG: ejemplos parecidos de train en el prompt (2 variantes) | ✅ 29/12: no aporta (empate con L1 y 2,6× más caro); el LLM sigue con L1 | `reports/l2_val.md` |
-| L3 | QLoRA de Qwen3.5-9B (rúbrica p1) | ⏳ viabilidad hecha (23,7 s/paso, cabe en 2×T4); falta `FASE = "completo"` (2.000 × 2 épocas, semillas 42-43, lr 1e-4) | — |
-| L4 | QLoRA + RAG (solo r1 con argmax, si L3 funciona) | ⬜ | — |
+| L3 | QLoRA de Qwen3.5-9B (rúbrica p1) | ✅ no adoptado: QWK igual, MAE macro peor (0,64-0,73 frente a 0,55) | `reports/l3_val.md` |
+| L4 | QLoRA + RAG | ❌ no se hace (dependía de que L3 funcionara) | — |
 | E4 / L5 | Mejor configuración + datos sintéticos de 2★ y 3★ | ⬜ | — |
 | 5 | Evaluación final en test, una sola vez, con coste | ⬜ | — |
 
@@ -49,8 +49,8 @@ dos competidores. Lo que queda por resolver en los dos: 4★ que acaban en 5★ 
 
 ## Siguientes pasos
 
-1. L3: lanzar el notebook 05 con `FASE = "completo"` (~3,8 h, semillas 42-43). Si mejora a L1, añadir 44-45 y relanzar con la salida como input (reanuda).
-2. Sintéticos de 2★ y 3★ (E4 / L5).
+1. Sintéticos de 2★-4★ (E4 / L5): definir cómo se generan y validan; E4 = encoder ajustado con train + sintéticos. L5 por decidir, porque la mejor configuración del LLM (L1) no entrena.
+2. Fase 5: evaluación en test de los finalistas (encoder ce + valor esperado y L1), con coste.
 
 Qué busca cada paso según las fortalezas y debilidades de cada competidor: `docs/notas_memoria/fortalezas_encoder_llm.md`.
 

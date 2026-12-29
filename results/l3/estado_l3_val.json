@@ -1,0 +1,36 @@
+{
+ "huella": {
+  "modelo": "Qwen/Qwen3.5-9B",
+  "split": "val",
+  "n_val": 941,
+  "plantilla": "c30ff49ec4",
+  "max_chars": 1500,
+  "lora": {
+   "r": 16,
+   "alpha": 32,
+   "dropout": 0.05
+  },
+  "entrenamiento": {
+   "batch": 4,
+   "acumular": 4,
+   "lr": 0.0001,
+   "epocas": 2,
+   "warmup": 0.05,
+   "weight_decay": 0.0,
+   "max_grad_norm": 1.0,
+   "log_cada": 10
+  },
+  "n_train": 2000,
+  "seed_submuestra": 42
+ },
+ "hechos": {
+  "42": {
+   "min": 97.20952146450678,
+   "lat": 344.6084292611458
+  },
+  "43": {
+   "min": 97.31412929693857,
+   "lat": 344.29080174655894
+  }
+ }
+}
