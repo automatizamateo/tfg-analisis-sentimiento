@@ -1,0 +1,44 @@
+# E4: el encoder final (xlmt, ce, valor esperado) con reseñas añadidas a train para las clases raras, evaluado en VALIDACIÓN.
+# Misma cantidad por clase en los tres aumentos; solo cambia de dónde salen (ver docs/notas_memoria/datos_sinteticos.md):
+# - sobremuestreo: copias al azar de reseñas reales (control: más peso, ningún texto nuevo).
+# - embsmote: sobremuestreo por recuperación en el espacio de embeddings (Inoshita, 2026).
+# - llm: generadas por Llama 3.1 8B (notebook 06; Pecher et al., 2026). Necesita la salida del 06 como input.
+# La ce sin aumento se repite como referencia (E4-0): cada aumento se compara con ella en la misma semilla.
+experimento: e4
+seed: 42
+split: val
+semillas: [42, 43, 44, 45]
+n_boot: 1000
+repo: automatizamateo/tfg-analisis-sentimiento
+
+smoke:
+  n_train: 800
+  epocas: 1
+  semillas: [42]
+  n_por_clase: {2: 4, 3: 4, 4: 4}
+
+modelo_es: null
+multilingues: [xlmt]
+modelos:
+  xlmt: {id: cardiffnlp/twitter-xlm-roberta-base-sentiment, datos: todos}
+
+perdidas: [ce]
+aumentos: [ninguno, sobremuestreo, embsmote, llm]
+aumento:
+  n_por_clase: {2: 200, 3: 200, 4: 200}   # 600 = 9 % de train
+  embedder: intfloat/multilingual-e5-base
+  k_vecinos: 5                            # EmbSMOTE, como SMOTE (Chawla et al., 2002)
+entrenamiento:                            # idéntico a E2
+  epocas: 3
+  lr: 2.0e-5
+  batch: 32
+  batch_pred: 128
+  max_tokens: 128
+  warmup: 0.1
+  weight_decay: 0.01
+  perdida: ce
+  modo_pesos: raiz
+  gamma_focal: 2.0
+
+guardar_embeddings_semillas: []
+guardar_pesos_semillas: []

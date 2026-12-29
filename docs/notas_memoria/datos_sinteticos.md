@@ -1,7 +1,7 @@
 # Datos sintéticos (E4 / L5): diseño razonado
 
-> **Borrador para revisar con la tutora (29/12).** Todavía no hay nada lanzado. Los resúmenes de los artículos salen
-> de sus resúmenes en arXiv: hay que leer los artículos completos antes de fijar el diseño.
+> Diseño fijado el 29/12, antes de generar nada ni ver resultados. Código: `src/sinteticos.py`, notebook
+> `06_sinteticos_llm.ipynb` (generación) y notebook 02 con `CONFIG = "e4_encoder_sinteticos"` (entrenamiento).
 
 ## 1. Por qué ahora
 
@@ -36,36 +36,72 @@ Por tanto, cualquier mejora que se mida es una mejora sobre reseñas reales. Los
 | Li et al. (2023), EMNLP 2023, arXiv 2310.07849 | Cuanto más subjetiva es la tarea, peor funcionan los datos sintéticos | **Limitación:** la diferencia entre 4★ y 5★ es subjetiva, así que cabe esperar una ganancia modesta |
 | Inoshita (2026), preprint, arXiv 2608.12340 | 11 métodos en clasificación desbalanceada. Generar con LLM empata con el sobremuestreo por vecinos en el espacio de embeddings o queda por debajo; la diversidad superficial no ayuda; los artefactos del LLM perjudican | Justifica incluir un **sobremuestreo** como competidor del LLM. Al ser preprint, se cita como apoyo y no como base principal |
 
-## 4. Diseño propuesto
+## 4. Diseño (fijado)
 
 Base para todas las variantes:
 - el **encoder final**: xlmt ajustado con `ce` + valor esperado;
 - 4 semillas cada una;
 - el mismo entrenamiento que E2. Solo cambia el train.
 
-| Variante | Qué se añade a train | Para qué |
+En los tres aumentos se añade la **misma cantidad**: 200 reseñas por clase de 2★, 3★ y 4★, 600 en total.
+- Es el 9 % de train, dentro del 5-10 % fijado en el plan del 27/11.
+- 200 por clase es lo que usa Pecher et al. (2026).
+
+| Variante | Qué se añade a train | Base en la literatura |
 |---|---|---|
-| E4-0 | Nada (es E2 ce) | Referencia |
-| E4-a | Copias de reseñas reales de 2★-4★ (sobremuestreo aleatorio) | Control: ¿basta con dar más peso a las clases raras, sin texto nuevo? (E2 con pesos ya apuntaba a que no) |
-| E4-b | Método clásico/de vecinos, el que usen Cegin o Inoshita (por decidir tras leerlos) | Técnica establecida, como exige Cegin (2024) |
-| E4-c | Reseñas generadas por un LLM a partir de reseñas reales de train, filtradas | El método "moderno" (Pecher et al., 2026) |
+| E4-0 | Nada (se repite E2 `ce` como referencia) | — |
+| E4-a `sobremuestreo` | 200 copias por clase de reseñas reales, al azar con reemplazo | Control: más peso para las clases raras, ningún texto nuevo |
+| E4-b `embsmote` | 200 reseñas reales por clase elegidas por interpolación en el espacio de embeddings: se toma una reseña ancla al azar y uno de sus 5 vecinos de la misma clase, se interpola entre ambos con λ ~ U(0,1) y se añade la reseña real de la clase más cercana al punto (embedder neutral e5, como en L2) | Inoshita (2026), su recomendación para clasificación desbalanceada. SMOTE: Chawla et al. (2002) |
+| E4-c `llm` | 200 reseñas generadas por clase | Pecher et al. (2026); Cegin et al. (2024) |
 
-Condiciones, fijadas antes de ver resultados (del plan del 27/11, `docs/plan_experimental.md`):
-- **Cantidad:** hasta un 5-10 % de train (~330-660 reseñas), repartidas entre 2★, 3★ y 4★, igual en a, b y c para que solo cambie el método.
-- **Generador distinto de los competidores** (no Qwen3.5-9B). Si no, el encoder aprendería del rival y la comparación encoder frente a LLM se mezclaría con una destilación.
-- **Filtro automático de coherencia:** la estrella pedida debe coincidir con la que infiere otro modelo.
-- **Revisión humana de una muestra** (p. ej., 50 sintéticas): ¿parece una reseña real de farmacia? ¿la estrella es razonable?
-- Cada reseña sintética queda marcada con `sintetica=True` y se guarda el prompt de generación.
-- Criterio de decisión: el de siempre (QWK, luego MAE macro, luego coste), comparado con E4-0 y pareado por farmacia.
+**Generación (E4-c)**, como Pecher et al. (2026):
+- **Generador:** Llama 3.1 8B Instruct, distinto de los dos competidores (Inoshita y Cegin usan modelos Llama de ese tamaño).
+- **Prompt:** 10 reseñas reales de train de la estrella pedida, al azar, y el modelo escribe 5 nuevas.
+  - El idioma de cada llamada se sortea con la proporción que tiene esa clase en train, entre los que Llama 3.1 soporta: es, en, de, fr, it, pt.
+  - Los ejemplos son del mismo idioma cuando los hay.
+- **Muestreo:** temperatura 0,7, top_p 0,9 y penalización de repetición 1,2 (los de Pecher et al.).
 
-**L5 (el LLM).**
-- La mejor configuración del LLM (L1) no se entrena, así que solo cabría usar los sintéticos como ejemplos en el prompt.
-- L2 mostró que los ejemplos reales ya empeoran o empatan.
-- **Propuesta:** no hacer L5 y justificarlo con L2 y L3. Alternativa si la tutora lo pide: L2 r1 con ejemplos sintéticos (una sola ejecución).
+**Filtros**, en este orden:
+1. Longitud.
+2. Idioma: el pedido, comprobado con `langdetect` a partir de 40 caracteres.
+3. Duplicado exacto de train o de otra sintética.
+4. Casi copia: coseno > 0,95 con cualquier reseña de train o sintética ya aceptada.
+5. **Juez:** el propio generador puntúa la reseña con la rúbrica de L1, como en Pecher et al. (2026), donde el generador hace de juez. Se acepta si la estrella más probable es la pedida.
 
-## 5. Preguntas para la tutora
+Se guardan las rechazadas con el motivo y los ids de los ejemplos usados para cada aceptada.
 
-1. ¿Qué artículos concretos comentasteis? ¿Son estos cuatro o hay otros que deba seguir?
-2. ¿Vale comparar tres métodos (sobremuestreo, clásico, LLM) o prefiere uno solo bien justificado?
-3. ¿Es aceptable no hacer L5 con el argumento de L2 y L3?
-4. ¿Cuántas reseñas sintéticas revisadas a mano bastan para la validación humana?
+**Revisión humana:**
+- Una muestra de **30** (10 por clase), con dos preguntas: ¿parece una reseña real? ¿la estrella es razonable?
+- Es un control de calidad, como en Cegin et al. (2024) y Pecher et al. (2026), que revisan a mano un subconjunto. No es una anotación.
+
+**Decisión:**
+- Criterio de siempre: QWK, después MAE macro, después coste. Cada aumento se compara con E4-0 en la misma semilla, pareado por farmacia.
+- Las dos comparaciones clave para la memoria:
+  - **c frente a b**: ¿aporta el texto nuevo del LLM algo más que elegir bien reseñas reales?
+  - **b frente a a**: ¿importa cuáles se repiten?
+
+**Predicciones de la literatura (escritas antes de ver resultados):**
+- Tenemos 108-456 reseñas reales por clase rara.
+  - Según Cegin et al. (2024), con más de 50-100 ejemplos de partida el LLM ya no supera a los métodos clásicos.
+  - Según Inoshita (2026), con más de 2.000 reseñas de train EmbSMOTE gana.
+  - **Lo esperable es que c no supere a b.**
+- Donde el LLM sí podría aportar es en las 2★ de otros idiomas, donde hay 30. Pecher et al. ven el mayor beneficio en los idiomas con pocos datos.
+- Por Li et al. (2023), cabe esperar una ganancia modesta en 4★ frente a 5★, que es la distinción más subjetiva.
+
+**L5 (el LLM) no se hace:**
+- La mejor configuración del LLM (L1) no se entrena, y L3 mostró que entrenarlo empeora.
+- Los sintéticos solo podrían entrar como ejemplos en el prompt, y L2 ya mostró que los ejemplos reales no ayudan.
+
+## 5. Referencias
+
+- Cegin, J., Simko, J. y Brusilovsky, P. (2024). *LLMs vs Established Text Augmentation Techniques for Classification:
+  When do the Benefits Outweight the Costs?* arXiv:2408.16502.
+- Chawla, N. V., Bowyer, K. W., Hall, L. O. y Kegelmeyer, W. P. (2002). *SMOTE: Synthetic Minority Over-sampling
+  Technique*. Journal of Artificial Intelligence Research, 16.
+- Inoshita, K. (2026). *Class-Structure Preservation Beats Diversity: A Comprehensive Benchmark of Text Augmentation
+  Methods for Imbalanced Text Classification*. arXiv:2608.12340 (preprint).
+- Li, Z., Zhu, H., Lu, Z. y Yin, M. (2023). *Synthetic Data Generation with Large Language Models for Text
+  Classification: Potential and Limitations*. EMNLP. arXiv:2310.07849.
+- Pecher, B., Cegin, J., Belanec, R., Srba, I., Simko, J. y Bielikova, M. (2026). *Better as Generators Than
+  Classifiers: Leveraging LLMs and Synthetic Data for Low-Resource Multilingual Classification*. Findings of EACL.
+  arXiv:2601.16278.

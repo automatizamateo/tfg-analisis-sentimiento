@@ -1,0 +1,36 @@
+# E4-c: reseñas sintéticas de 2★-4★ generadas por un LLM (notebook 06). Solo a partir de train; val y test no se tocan.
+# Diseño (ver docs/notas_memoria/datos_sinteticos.md):
+# - Generación como Pecher et al. (2026): 10 reseñas reales de la clase al azar en el prompt, temperatura 0,7,
+#   top_p 0,9, penalización de repetición 1,2; varias reseñas por llamada; el propio generador hace de juez.
+# - Generador: Llama 3.1 8B Instruct (familia usada por Inoshita, 2026, y Cegin et al., 2024), distinto de los dos
+#   competidores. Se usa la copia sin acceso restringido de unsloth (mismos pesos, licencia Llama 3.1).
+# - Cantidad: 200 por clase (como Pecher et al.) = 600 = 9 % de train (el plan fijó hasta un 5-10 %).
+seed: 42
+repo: automatizamateo/tfg-analisis-sentimiento
+generador: {nombre: llama3.1-8b-instruct, id: unsloth/Llama-3.1-8B-Instruct}
+sistema_generar: "Eres un asistente que ayuda a crear datos de entrenamiento realistas para un estudio de reseñas."
+
+n_por_clase: {2: 200, 3: 200, 4: 200}
+idiomas: [es, en, de, fr, it, pt]       # los de train que Llama 3.1 soporta oficialmente; cada llamada elige uno con la
+                                        # proporción que tiene en train esa clase
+ejemplos_por_prompt: 10
+resenas_por_llamada: 5
+batch: 8
+muestreo: {temperature: 0.7, top_p: 0.9, repetition_penalty: 1.2, max_new_tokens: 800}
+max_llamadas_por_clase: 300             # tope por si el filtro rechaza casi todo
+
+filtro:
+  min_chars: 10
+  max_chars: 1500
+  min_chars_idioma: 40                  # por debajo, la detección de idioma no es fiable y no se exige
+  sim_max: 0.95                         # coseno (e5) con cualquier reseña de train o sintética ya aceptada: por encima es casi una copia
+  embedder: intfloat/multilingual-e5-base
+juez:                                   # el mismo generador puntúa con la rúbrica de L1; se acepta si la estrella más probable es la pedida
+  sistema: "Eres un analista de reseñas de Google de negocios locales."
+  plantilla: estrellas_p1_rubrica
+
+revision_manual: {por_clase: 10}        # 30 en total, para revisar a mano
+
+smoke:
+  n_por_clase: {2: 4, 3: 4, 4: 4}
+  max_llamadas_por_clase: 6

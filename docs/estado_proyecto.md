@@ -30,7 +30,8 @@
 | L2 | RAG: ejemplos parecidos de train en el prompt (2 variantes) | ✅ 29/12: no aporta (empate con L1 y 2,6× más caro); el LLM sigue con L1 | `reports/l2_val.md` |
 | L3 | QLoRA de Qwen3.5-9B (rúbrica p1) | ✅ no adoptado: QWK igual, MAE macro peor (0,64-0,73 frente a 0,55) | `reports/l3_val.md` |
 | L4 | QLoRA + RAG | ❌ no se hace (dependía de que L3 funcionara) | — |
-| E4 / L5 | Mejor configuración + datos sintéticos de 2★ y 3★ | ⬜ | — |
+| E4 | Encoder + 600 reseñas de 2★-4★ en train: sobremuestreo / EmbSMOTE / generadas por Llama 3.1 8B | ⏳ preparado: notebook 06 (generar) y después 02 con `e4_encoder_sinteticos` | — |
+| L5 | LLM + sintéticos | ❌ no se hace (L1 no se entrena; ver decisiones 29/12) | — |
 | 5 | Evaluación final en test, una sola vez, con coste | ⬜ | — |
 
 ## Mejores resultados hasta ahora (validación, 941 reseñas)
@@ -49,7 +50,7 @@ dos competidores. Lo que queda por resolver en los dos: 4★ que acaban en 5★ 
 
 ## Siguientes pasos
 
-1. Sintéticos de 2★-4★ (E4 / L5): definir cómo se generan y validan; E4 = encoder ajustado con train + sintéticos. L5 por decidir, porque la mejor configuración del LLM (L1) no entrena.
+1. E4: notebook 06 (`SMOKE = True` y después `False`), revisar 30 sintéticas, y notebook 02 con `CONFIG = "e4_encoder_sinteticos"` y la salida del 06 como input.
 2. Fase 5: evaluación en test de los finalistas (encoder ce + valor esperado y L1), con coste.
 
 Qué busca cada paso según las fortalezas y debilidades de cada competidor: `docs/notas_memoria/fortalezas_encoder_llm.md`.
