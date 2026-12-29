@@ -1,0 +1,6 @@
+,1,2,3,4,5
+"L1 (p1, esperado)",0.79,0.44,0.29,0.23,0.96
+r1_similares|argmax,0.87,0.31,0.17,0.35,0.96
+r1_similares|esperado,0.57,0.38,0.46,0.31,0.93
+r2_equilibrados|argmax,0.72,0.38,0.12,0.48,0.87
+r2_equilibrados|esperado,0.2,0.44,0.38,0.54,0.8

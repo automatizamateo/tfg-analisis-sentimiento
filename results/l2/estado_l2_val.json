@@ -1,0 +1,34 @@
+{
+ "huella": {
+  "modelo": "Qwen/Qwen3.5-9B",
+  "split": "val",
+  "n": 941,
+  "max_chars": 1500,
+  "sistema": "Eres un analista de rese\u00f1as de Google de negocios locales.",
+  "plantilla": "e7d4ce2380",
+  "recuperacion": {
+   "embedder": "intfloat/multilingual-e5-base",
+   "max_tokens": 256,
+   "candidatos": 1000,
+   "max_chars_ejemplo": 400
+  },
+  "variantes": {
+   "r1_similares": {
+    "modo": "similares",
+    "n": 8
+   },
+   "r2_equilibrados": {
+    "modo": "equilibrados",
+    "por_clase": 2
+   }
+  }
+ },
+ "hechos": {
+  "r1_similares": {
+   "lat": 814.241775164062
+  },
+  "r2_equilibrados": {
+   "lat": 873.4481182665932
+  }
+ }
+}

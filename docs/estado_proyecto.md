@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-*Actualizado: 23/12/2026. Documento vivo: se actualiza al cerrar cada fase. Las decisiones con su motivo están en
+*Actualizado: 29/12/2026. Documento vivo: se actualiza al cerrar cada fase. Las decisiones con su motivo están en
 `decisiones.md`; los informes de cada fase, en `reports/`.*
 
 ## Dónde estamos
 
-**Vía A (estrellas):** líneas base hechas (E0, L0), E1, E2, E3 y L1 hechos. Encoder cerrado salvo sintéticos (E4). Siguiente: L2 (RAG, notebook 04).
+**Vía A (estrellas):** líneas base hechas (E0, L0), E0-E3 y L0-L2 hechos. Encoder cerrado salvo sintéticos (E4); LLM = L1 (rúbrica + valor esperado). Siguiente: L3 (QLoRA).
 **Vía B (ABSA):** en espera de la taxonomía v1 y de un segundo anotador.
 
 ## Competidores (tras E2 y L1)
@@ -27,7 +27,7 @@
 | L1 | Prompt trabajado (3 prompts × 2 decodificaciones) | ✅ 22/12: pasa p1 (rúbrica) + valor esperado | `reports/l1_val.md` |
 | E2 | Pérdida ponderada / focal para las clases raras (solo xlmt, 4 semillas) | ✅ 23/12: sigue `ce` + valor esperado; ce_pesos como alternativa en E3 | `reports/e2_val.md` |
 | E3 | kNN sobre embeddings combinado con la predicción | ✅ 23/12 (local): no aporta; encoder final = ce + valor esperado, sin kNN | `reports/e3_val.md` |
-| L2 | RAG: ejemplos parecidos de train en el prompt (2 variantes) | ⏳ preparado (notebook 04), sin ejecutar | — |
+| L2 | RAG: ejemplos parecidos de train en el prompt (2 variantes) | ✅ 29/12: no aporta (empate con L1 y 2,6× más caro); el LLM sigue con L1 | `reports/l2_val.md` |
 | L3-L4 | QLoRA (+ RAG) | ⬜ | — |
 | E4 / L5 | Mejor configuración + datos sintéticos de 2★ y 3★ | ⬜ | — |
 | 5 | Evaluación final en test, una sola vez, con coste | ⬜ | — |
@@ -48,8 +48,8 @@ dos competidores. Lo que queda por resolver en los dos: 4★ que acaban en 5★ 
 
 ## Siguientes pasos
 
-1. L2 (RAG) en Kaggle: notebook 04, `SMOKE = True` primero y luego `False`.
-2. Preparar L3 (QLoRA) y los sintéticos (E4 / L5).
+1. Preparar L3 (QLoRA de Qwen3.5-9B): primero una prueba de viabilidad en T4 (memoria y velocidad).
+2. Sintéticos de 2★ y 3★ (E4 / L5).
 
 Qué busca cada paso según las fortalezas y debilidades de cada competidor: `docs/notas_memoria/fortalezas_encoder_llm.md`.
 
