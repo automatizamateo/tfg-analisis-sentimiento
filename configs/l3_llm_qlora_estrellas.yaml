@@ -1,0 +1,36 @@
+# L3: QLoRA sobre Qwen3.5-9B (el LLM elegido en L0), evaluado en VALIDACIÓN. El test no se toca hasta la fase 5.
+# Misma tarea y mismo prompt que L1 (rúbrica p1); solo cambia que el modelo lleva adaptadores LoRA entrenados con train.
+# Primero se ejecuta la fase "viabilidad" (pocos pasos: mide memoria y velocidad en T4). Con lo que mida se fijan
+# n_train, épocas y semillas de la fase "completo" ANTES de lanzarla.
+seed: 42
+split: val
+n_boot: 1000
+repo: automatizamateo/tfg-analisis-sentimiento
+
+modelo: {nombre: qwen3.5-9b, id: Qwen/Qwen3.5-9B}
+sistema: "Eres un analista de reseñas de Google de negocios locales."
+plantilla: estrellas_p1_rubrica
+max_chars: 1500
+batch_pred: 16
+decodificaciones: [argmax, esperado]
+referencia_l1: results/preds/L1_qwen3.5-9b_estrellas_p1_rubrica_esperado_val.csv
+
+lora: {r: 16, alpha: 32, dropout: 0.05}     # en todas las capas lineales del modelo de lenguaje
+entrenamiento:
+  batch: 4
+  acumular: 4            # lote efectivo 16
+  lr: 2.0e-4             # habitual en QLoRA (Dettmers et al., 2023)
+  epocas: 2              # PROVISIONAL: se fija tras la viabilidad
+  warmup: 0.05
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  log_cada: 10
+
+n_train: 3000            # PROVISIONAL: submuestra estratificada por estrellas, la misma para todas las semillas
+semillas: [42, 43, 44, 45]   # PROVISIONAL: se fija tras la viabilidad
+evaluar_cada_epoca: true # curva de QWK en val por época (la última época es el resultado)
+guardar_adaptador_semillas: [42]
+
+viabilidad:
+  pasos: 40              # 40 × 16 = 640 reseñas de train
+  n_val: 200             # reseñas de val para ver si aprende (se comparan con L1 en esas mismas)
