@@ -60,12 +60,15 @@ En los tres aumentos se añade la **misma cantidad**: 200 reseñas por clase de 
   - El idioma de cada llamada se sortea con la proporción que tiene esa clase en train, entre los que Llama 3.1 soporta: es, en, de, fr, it, pt.
   - Los ejemplos son del mismo idioma cuando los hay.
 - **Muestreo:** temperatura 0,7, top_p 0,9 y penalización de repetición 1,2 (los de Pecher et al.).
+- **Longitud:** se pide la del rango intercuartílico de la clase en train. En la prueba, las sintéticas de 3★ salían casi 3 veces más largas que las reales (230 frente a 85 caracteres), y Inoshita (2026) asocia ese artefacto a peor clasificación.
 
 **Filtros**, en este orden:
 1. Longitud.
 2. Idioma: el pedido, comprobado con `langdetect` a partir de 40 caracteres.
 3. Duplicado exacto de train o de otra sintética.
-4. Casi copia: coseno > 0,95 con cualquier reseña de train o sintética ya aceptada.
+4. Casi copia: coseno (e5) con una reseña de train o sintética ya aceptada por encima del percentil 99 del vecino más parecido entre reseñas reales distintas de train (~0,984).
+   - En la prueba en Kaggle, un umbral fijo de 0,95 rechazaba reseñas que no eran copias: con e5, la mitad de las reseñas reales tienen otra en train a más de 0,944.
+   - Calibrado con datos reales, sin mirar ningún resultado.
 5. **Juez:** el propio generador puntúa la reseña con la rúbrica de L1, como en Pecher et al. (2026), donde el generador hace de juez. Se acepta si la estrella más probable es la pedida.
 
 Se guardan las rechazadas con el motivo y los ids de los ejemplos usados para cada aceptada.

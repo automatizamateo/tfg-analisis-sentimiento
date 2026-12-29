@@ -17,13 +17,16 @@ ejemplos_por_prompt: 10
 resenas_por_llamada: 5
 batch: 8
 muestreo: {temperature: 0.7, top_p: 0.9, repetition_penalty: 1.2, max_new_tokens: 800}
-max_llamadas_por_clase: 300             # tope por si el filtro rechaza casi todo
+max_llamadas_por_clase: 600             # tope por si el filtro rechaza casi todo (en la prueba, el juez aceptó ~1 de cada 10 de 2★)
 
 filtro:
   min_chars: 10
   max_chars: 1500
   min_chars_idioma: 40                  # por debajo, la detección de idioma no es fiable y no se exige
-  sim_max: 0.95                         # coseno (e5) con cualquier reseña de train o sintética ya aceptada: por encima es casi una copia
+  sim_max_percentil: 99                 # casi copia = coseno (e5) con una reseña de train o sintética ya aceptada por encima del
+                                        # percentil 99 del vecino más parecido entre reseñas reales distintas de train (~0,987).
+                                        # Un umbral fijo de 0,95 rechazaba reseñas que no eran copias: en e5, la mitad de las
+                                        # reseñas reales tienen otra de train a más de 0,944
   embedder: intfloat/multilingual-e5-base
 juez:                                   # el mismo generador puntúa con la rúbrica de L1; se acepta si la estrella más probable es la pedida
   sistema: "Eres un analista de reseñas de Google de negocios locales."

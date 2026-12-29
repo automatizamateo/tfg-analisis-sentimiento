@@ -97,15 +97,18 @@ PLANTILLA_GENERAR = """Estas son reseñas reales de Google de farmacias, todas d
 Escribe {n} reseñas NUEVAS de farmacias que un cliente real pondría con {estrellas} estrella{s}.
 - Escríbelas en {idioma}.
 - Que sean distintas entre sí y de los ejemplos (otras situaciones, otras palabras), sin copiar frases.
-- Con la longitud, el tono y la forma de escribir de una reseña de Google real (pueden ser cortas e informales).
+- Con el tono y la forma de escribir de una reseña de Google real (pueden ser cortas e informales).
+- Longitud: la mayoría entre {largo_min} y {largo_max} caracteres, como suelen ser las de {estrellas} estrella{s}.
 - No inventes nombres propios de personas ni de farmacias.
 Devuelve SOLO una lista numerada (1. ... 2. ...), una reseña por número, sin comentarios."""
 
 
-def prompt_generar(ejemplos: list[str], estrellas: int, idioma: str, n: int, max_chars: int = 400) -> str:
+def prompt_generar(ejemplos: list[str], estrellas: int, idioma: str, n: int, largo: tuple, max_chars: int = 400) -> str:
+    """`largo`: (mín, máx) de caracteres que se piden; en el notebook 06, el rango intercuartílico de la clase en train
+    (los LLM tienden a escribir más largo que las reseñas reales, un artefacto que perjudica según Inoshita, 2026)."""
     bloque = "\n".join(f"- {str(t)[:max_chars].strip()}".replace("\n", " ") for t in ejemplos)
     return PLANTILLA_GENERAR.format(ejemplos=bloque, estrellas=estrellas, s="" if estrellas == 1 else "s",
-                                    idioma=NOMBRES_IDIOMA[idioma], n=n)
+                                    idioma=NOMBRES_IDIOMA[idioma], n=n, largo_min=int(largo[0]), largo_max=int(largo[1]))
 
 
 def parsear_lista(salida: str) -> list[str]:
