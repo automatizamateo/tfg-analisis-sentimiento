@@ -1,0 +1,13 @@
+{
+ "s_por_paso": 23.719176586469015,
+ "reseñas_por_s": 0.674559672915773,
+ "memoria": "GPU0 pico 7.8 GB | GPU1 pico 8.6 GB",
+ "perdida_inicio": 0.4687575560528785,
+ "perdida_final": 0.44522926174104216,
+ "ms_por_resena_val": 391.3237965106964,
+ "qwk_200_l3_40pasos": 0.9001649448736869,
+ "qwk_200_l1": 0.9419488305328042,
+ "mae_macro_200_l3": 0.9628776978417266,
+ "mae_macro_200_l1": 0.5793110965772835,
+ "tokens_medios_train": 241.95
+}

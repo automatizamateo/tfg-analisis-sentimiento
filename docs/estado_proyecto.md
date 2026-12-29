@@ -28,7 +28,7 @@
 | E2 | Pérdida ponderada / focal para las clases raras (solo xlmt, 4 semillas) | ✅ 23/12: sigue `ce` + valor esperado; ce_pesos como alternativa en E3 | `reports/e2_val.md` |
 | E3 | kNN sobre embeddings combinado con la predicción | ✅ 23/12 (local): no aporta; encoder final = ce + valor esperado, sin kNN | `reports/e3_val.md` |
 | L2 | RAG: ejemplos parecidos de train en el prompt (2 variantes) | ✅ 29/12: no aporta (empate con L1 y 2,6× más caro); el LLM sigue con L1 | `reports/l2_val.md` |
-| L3 | QLoRA de Qwen3.5-9B (rúbrica p1) | ⏳ preparado (notebook 05): primero `FASE = "viabilidad"` | — |
+| L3 | QLoRA de Qwen3.5-9B (rúbrica p1) | ⏳ viabilidad hecha (23,7 s/paso, cabe en 2×T4); falta `FASE = "completo"` (2.000 × 2 épocas, semillas 42-43, lr 1e-4) | — |
 | L4 | QLoRA + RAG (solo r1 con argmax, si L3 funciona) | ⬜ | — |
 | E4 / L5 | Mejor configuración + datos sintéticos de 2★ y 3★ | ⬜ | — |
 | 5 | Evaluación final en test, una sola vez, con coste | ⬜ | — |
@@ -49,7 +49,7 @@ dos competidores. Lo que queda por resolver en los dos: 4★ que acaban en 5★ 
 
 ## Siguientes pasos
 
-1. L3: lanzar el notebook 05 con `FASE = "viabilidad"`; con su estimación se fijan `n_train`, épocas y semillas y se lanza `FASE = "completo"`.
+1. L3: lanzar el notebook 05 con `FASE = "completo"` (~3,8 h, semillas 42-43). Si mejora a L1, añadir 44-45 y relanzar con la salida como input (reanuda).
 2. Sintéticos de 2★ y 3★ (E4 / L5).
 
 Qué busca cada paso según las fortalezas y debilidades de cada competidor: `docs/notas_memoria/fortalezas_encoder_llm.md`.

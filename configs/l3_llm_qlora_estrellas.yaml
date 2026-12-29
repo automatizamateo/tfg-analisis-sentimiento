@@ -19,15 +19,15 @@ lora: {r: 16, alpha: 32, dropout: 0.05}     # en todas las capas lineales del mo
 entrenamiento:
   batch: 4
   acumular: 4            # lote efectivo 16
-  lr: 2.0e-4             # habitual en QLoRA (Dettmers et al., 2023)
-  epocas: 2              # PROVISIONAL: se fija tras la viabilidad
+  lr: 1.0e-4             # 2e-4 (habitual en QLoRA) empeoró a L1 en la viabilidad; ver docs/decisiones.md 29/12
+  epocas: 2              # fijado tras la viabilidad (23,7 s/paso en 2×T4)
   warmup: 0.05
   weight_decay: 0.0
   max_grad_norm: 1.0
   log_cada: 10
 
-n_train: 3000            # PROVISIONAL: submuestra estratificada por estrellas, la misma para todas las semillas
-semillas: [42, 43, 44, 45]   # PROVISIONAL: se fija tras la viabilidad
+n_train: 2000            # submuestra estratificada por estrellas, la misma para todas las semillas (fijado tras la viabilidad)
+semillas: [42, 43]       # 1.ª tanda (~3,8 h). Si L3 promete, se añaden 44 y 45 y el notebook reanuda (las semillas no entran en la huella)
 evaluar_cada_epoca: true # curva de QWK en val por época (la última época es el resultado)
 guardar_adaptador_semillas: [42]
 
