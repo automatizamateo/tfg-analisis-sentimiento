@@ -50,7 +50,7 @@ dos competidores. Lo que queda por resolver en los dos: 4★ que acaban en 5★ 
 
 ## Siguientes pasos
 
-1. E4: notebook 06 (`SMOKE = True` y después `False`), revisar 30 sintéticas, y notebook 02 con `CONFIG = "e4_encoder_sinteticos"` y la salida del 06 como input.
+1. E4: sintéticas generadas (600, 30/12; resumen en `results/e4/sinteticas_resumen.json`, textos solo en local en `data/sinteticas/`). Falta: revisar las 30 de `revision_manual_completo.csv` y lanzar el 02 (reimportado) con `CONFIG = "e4_encoder_sinteticos"` y la salida del 06 como input.
 2. Fase 5: evaluación en test de los finalistas (encoder ce + valor esperado y L1), con coste.
 
 Qué busca cada paso según las fortalezas y debilidades de cada competidor: `docs/notas_memoria/fortalezas_encoder_llm.md`.
