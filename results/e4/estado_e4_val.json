@@ -1,0 +1,118 @@
+{
+ "huella": {
+  "experimento": "e4",
+  "split": "val",
+  "entrenamiento": {
+   "epocas": 3,
+   "lr": 2e-05,
+   "batch": 32,
+   "batch_pred": 128,
+   "max_tokens": 128,
+   "warmup": 0.1,
+   "weight_decay": 0.01,
+   "perdida": "ce",
+   "modo_pesos": "raiz",
+   "gamma_focal": 2.0
+  },
+  "perdidas": [
+   "ce"
+  ],
+  "n_train": 6609,
+  "modelos": {
+   "xlmt": "cardiffnlp/twitter-xlm-roberta-base-sentiment"
+  },
+  "aumentos": {
+   "n_por_clase": {
+    "2": 200,
+    "3": 200,
+    "4": 200
+   },
+   "ninguno": {
+    "n": 0,
+    "unicas": 0,
+    "huella": "da39a3ee5e"
+   },
+   "sobremuestreo": {
+    "n": 600,
+    "unicas": 372,
+    "huella": "907f5ff8a3"
+   },
+   "embsmote": {
+    "n": 600,
+    "unicas": 345,
+    "huella": "d27393083a"
+   },
+   "llm": {
+    "n": 600,
+    "unicas": 600,
+    "huella": "53b5ac0f20"
+   }
+  }
+ },
+ "hechos": {
+  "xlmt|42": {
+   "archivo": "E1_xlmt_ft_s42_val_e4.csv",
+   "lat": 1.603938567904433
+  },
+  "xlmt|43": {
+   "archivo": "E1_xlmt_ft_s43_val_e4.csv",
+   "lat": 1.5962541926806588
+  },
+  "xlmt|44": {
+   "archivo": "E1_xlmt_ft_s44_val_e4.csv",
+   "lat": 1.6011028816798796
+  },
+  "xlmt|45": {
+   "archivo": "E1_xlmt_ft_s45_val_e4.csv",
+   "lat": 1.5938608856687637
+  },
+  "xlmt+sobremuestreo|42": {
+   "archivo": "E4_xlmt+sobremuestreo_ft_s42_val.csv",
+   "lat": 1.601818897518924
+  },
+  "xlmt+sobremuestreo|43": {
+   "archivo": "E4_xlmt+sobremuestreo_ft_s43_val.csv",
+   "lat": 1.5884051287465597
+  },
+  "xlmt+sobremuestreo|44": {
+   "archivo": "E4_xlmt+sobremuestreo_ft_s44_val.csv",
+   "lat": 1.5899068364174789
+  },
+  "xlmt+sobremuestreo|45": {
+   "archivo": "E4_xlmt+sobremuestreo_ft_s45_val.csv",
+   "lat": 1.597559540735421
+  },
+  "xlmt+embsmote|42": {
+   "archivo": "E4_xlmt+embsmote_ft_s42_val.csv",
+   "lat": 1.5923011568983607
+  },
+  "xlmt+embsmote|43": {
+   "archivo": "E4_xlmt+embsmote_ft_s43_val.csv",
+   "lat": 1.5985203093347338
+  },
+  "xlmt+embsmote|44": {
+   "archivo": "E4_xlmt+embsmote_ft_s44_val.csv",
+   "lat": 1.5980705824719226
+  },
+  "xlmt+embsmote|45": {
+   "archivo": "E4_xlmt+embsmote_ft_s45_val.csv",
+   "lat": 1.5905182115836554
+  },
+  "xlmt+llm|42": {
+   "archivo": "E4_xlmt+llm_ft_s42_val.csv",
+   "lat": 1.5970953719395506
+  },
+  "xlmt+llm|43": {
+   "archivo": "E4_xlmt+llm_ft_s43_val.csv",
+   "lat": 1.5996447531753848
+  },
+  "xlmt+llm|44": {
+   "archivo": "E4_xlmt+llm_ft_s44_val.csv",
+   "lat": 1.596608653458728
+  },
+  "xlmt+llm|45": {
+   "archivo": "E4_xlmt+llm_ft_s45_val.csv",
+   "lat": 1.5916489896054729
+  }
+ }
+}

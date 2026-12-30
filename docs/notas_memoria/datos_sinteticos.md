@@ -135,7 +135,33 @@ Notebook 06, commit `7b13d61`. Resumen en `results/e4/sinteticas_resumen.json`. 
 
 **Lectura:** las sintéticas son en su mayoría plausibles y con la estrella razonable, pero más formales y homogéneas que las reales. Si E4-c (LLM) no supera a E4-b (EmbSMOTE, que solo usa textos reales), esto lo explica, en línea con Inoshita (2026) y Li et al. (2023).
 
-## 6. Referencias
+## 6. Resultado de E4 (30/12) y cómo se cuenta en la memoria
+
+Detalle y tablas en `reports/e4_val.md`. Media de 4 semillas, val, valor esperado:
+
+| | QWK | MAE macro | 2★ acertadas |
+|---|---|---|---|
+| Sin aumento | 0,940 | 0,673 | 8 % |
+| a Sobremuestreo | 0,935 | 0,610 | 17 % |
+| b EmbSMOTE | 0,936 | **0,586** | **27 %** |
+| c LLM | 0,935 | 0,655 | 17 % |
+
+- **Se cumple la predicción principal: el LLM no supera a los métodos clásicos.**
+  - c empata con el sobremuestreo en QWK y es algo peor en MAE macro (+0,045 de media).
+  - Frente a EmbSMOTE es peor por +0,069.
+- **No se cumplen las predicciones secundarias:**
+  - No hay ganancia en las 2★ de otros idiomas. Solo hay 5 en val, así que no se puede medir.
+  - Tampoco hay ganancia en 4★.
+- **Lo que funciona es dar más peso a las clases raras con reseñas reales.**
+  - Sobremuestreo y EmbSMOTE empatan entre sí.
+  - EmbSMOTE se adopta por el criterio fijado: QWK sin pérdida consistente y mejor MAE macro.
+- **El modelo final no ve ningún texto sintético.**
+  - Responde al dilema del §2 de la forma más limpia: el estudio prueba los sintéticos con cuidado, los mide en datos
+    reales, ve que no aportan y se queda con un método que solo usa reseñas reales.
+  - La generación con LLM queda como resultado negativo documentado. Es coherente con Cegin et al. (2024) e Inoshita
+    (2026), y con la revisión manual (§5): sintéticas plausibles pero más formales y homogéneas que las reales.
+
+## 7. Referencias
 
 - Cegin, J., Simko, J. y Brusilovsky, P. (2024). *LLMs vs Established Text Augmentation Techniques for Classification:
   When do the Benefits Outweight the Costs?* arXiv:2408.16502.
