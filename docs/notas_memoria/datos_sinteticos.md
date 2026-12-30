@@ -95,7 +95,47 @@ Se guardan las rechazadas con el motivo y los ids de los ejemplos usados para ca
 - La mejor configuración del LLM (L1) no se entrena, y L3 mostró que entrenarlo empeora.
 - Los sintéticos solo podrían entrar como ejemplos en el prompt, y L2 ya mostró que los ejemplos reales no ayudan.
 
-## 5. Referencias
+## 5. Resultado de la generación (30/12)
+
+Notebook 06, commit `7b13d61`. Resumen en `results/e4/sinteticas_resumen.json`. Los textos están solo en local (`data/sinteticas/`, fuera del repo, como los datos reales).
+
+**Filtros:**
+- **600 aceptadas** (200 por clase) de 818 candidatas: se aceptó el 73 %. Fueron 144 llamadas al generador.
+- Casi todos los rechazos son del juez, y casi siempre por una clase vecina:
+  - 2★: el juez dice 3 (88) o 1 (30);
+  - 3★: el juez dice 2 (41) o 4 (37);
+  - 4★: el juez dice 3 (13).
+- Por idioma solo se rechazó 1, y ninguna por copia o casi copia.
+- El idioma detectado coincide con el pedido en las 600. La mezcla de idiomas sigue la de train: en 2★, 148 es, 29 en, 16 fr, 7 de.
+
+**Artefactos** (los que predice Inoshita, 2026):
+- **Longitud demasiado uniforme.** Cuartiles en caracteres, real frente a sintética:
+
+  | Clase | Real (p25 / p50 / p75) | Sintética (p25 / p50 / p75) |
+  |---|---|---|
+  | 2★ | 84 / 187 / 386 | 122 / 147 / 176 |
+  | 3★ | 42 / 85 / 193 | 94 / 109 / 128 |
+  | 4★ | 30 / 52 / 108 | 81 / 96 / 110 |
+
+  Faltan las muy cortas y las muy largas, aunque se pidió el rango de cada clase.
+- **Vocabulario de comercio genérico,** 10-20 veces más frecuente que en las reales: *resultó*, *selección*, *disponibles*, *opciones*, *artículos*. Además, inicios repetidos ("me gusta mucho", "después de esperar").
+
+**Revisión humana de 30** (10 por clase, al azar, revisadas por el autor; `data/sinteticas/revision_manual_completo_revisada.csv`):
+
+| | Realista | Estrella correcta |
+|---|---|---|
+| 2★ | 7/10 | 8/10 (dos deberían ser 1★ y 3★) |
+| 3★ | 9/10 | 9/10 (una ininteligible, sin valorar) |
+| 4★ | 10/10 | 8/10 (las dos deberían ser 5★: "elogio efusivo") |
+| **Total** | **26/30 = 87 %** (IC 95 % de Wilson: 70-95 %) | **25/30 = 83 %** (IC 66-93 %) |
+
+- Los 4 "no realista" son por **registro**: 3 de las 2★ están escritas de forma "muy formal" o con "frases muy complejas", y una 3★ "no se entiende". Según el revisor, las quejas reales son más informales. Coincide con el vocabulario sobrerrepresentado.
+- Los errores de estrella caen siempre en la clase **vecina**, la misma confusión que tienen los modelos y la propia escala.
+- Con 30 reseñas, los intervalos son anchos: es un control de calidad, no una medición precisa.
+
+**Lectura:** las sintéticas son en su mayoría plausibles y con la estrella razonable, pero más formales y homogéneas que las reales. Si E4-c (LLM) no supera a E4-b (EmbSMOTE, que solo usa textos reales), esto lo explica, en línea con Inoshita (2026) y Li et al. (2023).
+
+## 6. Referencias
 
 - Cegin, J., Simko, J. y Brusilovsky, P. (2024). *LLMs vs Established Text Augmentation Techniques for Classification:
   When do the Benefits Outweight the Costs?* arXiv:2408.16502.
