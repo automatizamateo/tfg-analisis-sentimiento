@@ -5,8 +5,8 @@
 
 ## Dónde estamos
 
-**Vía A (estrellas):** fases E0-E4 y L0-L3 hechas; los dos competidores están cerrados. Encoder = xlmt `ce` + EmbSMOTE + valor esperado. LLM = L1 (rúbrica + valor esperado). Siguiente: fase 5 (test).
-**Vía B (ABSA):** en espera de la taxonomía v1 y de un segundo anotador.
+**Vía A (estrellas):** fases E0-E4 y L0-L3 hechas; los dos competidores están cerrados. Encoder = xlmt `ce` + EmbSMOTE + valor esperado. LLM = L1 (rúbrica + valor esperado). Cerrada en validación; no se hace test de estrellas (decisión 30/12).
+**Vía B (ABSA):** plan propuesto en `docs/plan_absa.md` (fases B0-B5), pendiente de cerrar con el tutor (segundo anotador, uso de Opus para etiquetar).
 
 ## Competidores (tras E4 y L3)
 
@@ -32,7 +32,7 @@
 | L4 | QLoRA + RAG | ❌ no se hace (dependía de que L3 funcionara) | — |
 | E4 | Encoder + 600 reseñas de 2★-4★ en train: sobremuestreo / EmbSMOTE / generadas por Llama 3.1 8B | ✅ 30/12: se adopta EmbSMOTE (MAE macro 0,673 → 0,586, QWK sin pérdida consistente); el LLM no aporta | `reports/e4_val.md` |
 | L5 | LLM + sintéticos | ❌ no se hace (L1 no se entrena; ver decisiones 29/12) | — |
-| 5 | Evaluación final en test, una sola vez, con coste | ⬜ | — |
+| 5 | Evaluación final en test, una sola vez, con coste | ❌ no se hace en estrellas (decisión 30/12); la Vía A se informa en validación | — |
 
 ## Mejores resultados hasta ahora (validación, 941 reseñas)
 
@@ -51,8 +51,8 @@ dos competidores. Lo que queda por resolver en los dos: 4★ que acaban en 5★ 
 
 ## Siguientes pasos
 
-1. Fase 5: evaluación en test, una sola vez y con coste, de los finalistas: encoder xlmt `ce` + EmbSMOTE + valor esperado (4 semillas) y L1. La referencia del encoder sin aumento también se mide en test, a título informativo, para ver si se mantiene la mejora de EmbSMOTE.
-2. Opcional tras la fase 5: cascada encoder → LLM para las reseñas dudosas.
+1. Cerrar con el tutor las preguntas abiertas de `docs/plan_absa.md`.
+2. B0: extracción abierta sobre 300 reseñas de train y propuesta de taxonomía v1.
 
 Qué busca cada paso según las fortalezas y debilidades de cada competidor: `docs/notas_memoria/fortalezas_encoder_llm.md`.
 
